@@ -263,6 +263,14 @@ h2 .ch,h2 .wd{display:inline-block}h2 .wd{white-space:nowrap}
 .diff p em{font-style:normal;font-family:var(--mono);color:var(--mute)}
 .tr2{height:7px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
 .tr2 i{display:block;height:100%;border-radius:inherit;transform-origin:left}
+.lcp{grid-column:1/-1}
+.lcb{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lch{--q0:rgba(var(--g-rgb),.07);--q1:rgba(var(--g-rgb),.28);--q2:rgba(var(--g-rgb),.55);--q3:var(--green);--q4:var(--amber)}
+.lch .gr{aspect-ratio:53/7.6}
+.lch i{border-radius:2px;background:var(--q0)}
+.lgk{display:flex;align-items:center;gap:3px}.lgk i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.lgk i:nth-child(1){background:var(--q0)}.lgk i:nth-child(2){background:var(--q1)}.lgk i:nth-child(3){background:var(--q2)}.lgk i:nth-child(4){background:var(--q3)}.lgk i:nth-child(5){background:var(--q4)}
+@media(max-width:600px){.lcb{grid-template-columns:repeat(2,minmax(0,1fr))}.lgk{display:none}}
 @media(max-width:900px){.ngrid{grid-template-columns:1fr}}
 
 /* contact */
@@ -490,6 +498,9 @@ h2 .wd:last-child{position:relative}
         <div class="lc"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12"/><circle class="arc" cx="60" cy="60" r="50" fill="none" style="stroke:var(--green)" stroke-width="12" data-v="84" data-o="0"/><circle class="arc" cx="60" cy="60" r="50" fill="none" style="stroke:var(--amber)" stroke-width="12" data-v="92" data-o="84"/><circle class="arc" cx="60" cy="60" r="50" fill="none" style="stroke:var(--pink)" stroke-width="12" data-v="22" data-o="176"/></svg><div class="t"><b data-n="198" data-k="lcTotal">0</b><span>problems solved</span></div></div>
         <div class="diff"><div><p>Easy <em data-k="lcE">84</em></p><div class="tr2"><i id="bE" style="width:91%;background:var(--green)"></i></div></div><div><p>Medium <em data-k="lcM">92</em></p><div class="tr2"><i id="bM" style="width:100%;background:var(--amber)"></i></div></div><div><p>Hard <em data-k="lcH">22</em></p><div class="tr2"><i id="bH" style="width:24%;background:var(--pink)"></i></div></div></div>
         <div class="live"><span>streak <b data-k="lcStreak">63</b> days</span><span>active <b data-k="lcDays">127</b> days</span></div></div>
+      <div class="card pnl lcp"><h4><span>leetcode · daily submissions</span><a href="https://leetcode.com/u/Manish_M_03/" target="_blank" rel="noopener">open ↗</a></h4>
+        <div class="bign lcb"><div><b data-k="lcSubs">823</b><span>submissions / yr</span></div><div><b data-k="lcToday">0</b><span>today</span></div><div><b data-k="lcWeek">0</b><span>this week</span></div><div><b data-k="lcBest">0</b><span>best day</span></div></div>
+        <div class="heat lch"><div class="gr" id="lheat"></div><div class="lg"><span id="l0">Dec 2025</span><span class="lgk">less <i></i><i></i><i></i><i></i><i></i> more</span><span id="l1">Dec 2026</span></div></div></div>
     </div>
   </div>
 </section>
@@ -553,28 +564,38 @@ $('#legend').innerHTML=langs.map(l=>`<span style="--c:${l[2]}">${l[0]}<em>${l[1]
 const hc=['rgba(var(--p-rgb),.07)','var(--h1)','var(--h2)','var(--h3)','var(--h4)'];
 const lv=c=>c===0?0:c<3?1:c<6?2:c<10?3:4;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const renderHeat=days=>{if(!days.length)return;const pad=new Date(days[0][0]+'T00:00:00').getDay();const mx=Math.max(1,...days.map(x=>x[1]));
+const renderHeat=(days,G='#heat',A='#h0',B='#h1',C=hc)=>{if(!days.length)return;const pad=new Date(days[0][0]+'T00:00:00').getDay();const mx=Math.max(1,...days.map(x=>x[1]));
   const lvl=c=>c<=0?0:c<mx*.15?1:c<mx*.35?2:c<mx*.6?3:4;
-  $('#heat').innerHTML='<i style="background:none"></i>'.repeat(pad)+days.map(([dt,c])=>{const l=lvl(c);return `<i title="${dt}: ${c}" style="background:${hc[l]}${l>2?';box-shadow:0 0 6px '+hc[l]:''}"></i>`}).join('');
-  $('#heat').style.aspectRatio=Math.ceil((days.length+pad)/7)+'/7.6';
-  const f=s=>{const x=new Date(s+'T00:00:00');return MON[x.getMonth()]+' '+x.getFullYear()};$('#h0').textContent=f(days[0][0]);$('#h1').textContent=f(days[days.length-1][0])};
+  $(G).innerHTML='<i style="background:none"></i>'.repeat(pad)+days.map(([dt,c])=>{const l=lvl(c);return `<i title="${dt}: ${c}" style="background:${C[l]}${l>2?';box-shadow:0 0 6px '+C[l]:''}"></i>`}).join('');
+  $(G).style.aspectRatio=Math.ceil((days.length+pad)/7)+'/7.6';
+  const f=s=>{const x=new Date(s+'T00:00:00');return MON[x.getMonth()]+' '+x.getFullYear()};$(A).textContent=f(days[0][0]);$(B).textContent=f(days[days.length-1][0])};
 renderHeat(SNAP);
+const LSNAP={"2026-01-23":11,"2026-01-24":5,"2026-01-25":2,"2026-01-26":3,"2026-01-27":16,"2026-01-28":12,"2026-01-29":9,"2026-01-30":5,"2026-01-31":1,"2026-02-01":19,"2026-02-02":6,"2026-02-03":9,"2026-02-04":11,"2026-02-05":23,"2026-02-06":8,"2026-02-07":3,"2026-02-08":2,"2026-02-09":7,"2026-02-10":1,"2026-02-11":11,"2026-02-12":4,"2026-02-13":4,"2026-02-14":18,"2026-02-15":22,"2026-02-16":1,"2026-02-17":1,"2026-02-18":20,"2026-02-19":7,"2026-02-20":10,"2026-02-21":24,"2026-02-22":21,"2026-02-23":17,"2026-02-24":10,"2026-02-25":45,"2026-02-26":2,"2026-02-27":2,"2026-02-28":1,"2026-03-01":1,"2026-03-02":1,"2026-03-03":1,"2026-03-04":1,"2026-03-05":1,"2026-03-06":1,"2026-03-07":2,"2026-03-08":1,"2026-03-09":3,"2026-03-10":1,"2026-03-11":1,"2026-03-12":13,"2026-03-13":1,"2026-03-14":1,"2026-03-15":1,"2026-03-16":1,"2026-03-17":1,"2026-03-18":2,"2026-03-19":1,"2026-03-20":1,"2026-03-21":1,"2026-03-22":1,"2026-03-23":1,"2026-03-24":1,"2026-03-25":3,"2026-03-26":20,"2026-03-31":1,"2026-04-02":3,"2026-04-03":47,"2026-04-19":8,"2026-05-01":1,"2026-05-03":10,"2026-06-03":4,"2026-06-22":5,"2026-06-23":7,"2026-06-24":18,"2026-06-25":1,"2026-06-26":14,"2026-06-27":3,"2026-06-28":12,"2026-06-29":15,"2026-06-30":5,"2026-07-01":1,"2026-07-02":2,"2026-07-03":3,"2026-07-04":14,"2026-07-05":1,"2026-07-06":24,"2026-07-07":5,"2026-07-08":1,"2026-07-09":2,"2026-07-10":1,"2026-07-11":3,"2026-07-12":2,"2026-07-13":1,"2026-07-14":3,"2026-07-15":1,"2026-07-16":2,"2026-07-17":1,"2026-07-18":2,"2026-07-19":2,"2026-07-20":1,"2026-07-22":2,"2026-07-23":1,"2026-07-25":1,"2026-07-26":1,"2026-07-27":2,"2026-07-28":3,"2026-07-29":1,"2026-07-30":1,"2026-07-31":1,"2026-08-01":1,"2026-08-02":3,"2026-08-03":1,"2026-08-04":2,"2026-08-05":1,"2026-08-06":1,"2026-08-07":1,"2026-08-08":3,"2026-08-09":1,"2026-08-10":6,"2026-09-08":6,"2026-09-20":17,"2026-10-09":50,"2026-10-10":24,"2026-12-08":10,"2026-12-09":16,"2026-12-10":2,"2026-12-11":1,"2026-12-12":2};
+const LHC=['var(--q0)','var(--q1)','var(--q2)','var(--q3)','var(--q4)'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* LeetCode submissionCalendar ({unixSec:count}, maybe a JSON string) -> {date:count} */
+const lcMap=cal=>{if(typeof cal==='string')cal=JSON.parse(cal);const m={};for(const k in cal){if(+cal[k])m[new Date(+k*1000).toISOString().slice(0,10)]=(m[new Date(+k*1000).toISOString().slice(0,10)]||0)+ +cal[k]}return m};
+const lcDaysFrom=m=>{const out=[],t=new Date();t.setHours(12,0,0,0);for(let i=364;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);const k=ymd(d);out.push([k,+(m[k]||0)])}return out};
 /* live stats: GitHub + LeetCode, snapshot fallback */
-const S={ghTotal:566,ghDays:107,ghRepos:63,ghToday:0,ghWeek:20,ghBest:21,lcTotal:198,lcE:84,lcM:92,lcH:22,lcStreak:63,lcDays:127};
+const S={lcSubs:0,lcToday:0,lcWeek:0,lcBest:0,ghTotal:566,ghDays:107,ghRepos:63,ghToday:0,ghWeek:20,ghBest:21,lcTotal:198,lcE:84,lcM:92,lcH:22,lcStreak:63,lcDays:127};
 const ghFromDays=days=>{const loc=new Date(),today=loc.getFullYear()+'-'+String(loc.getMonth()+1).padStart(2,'0')+'-'+String(loc.getDate()).padStart(2,'0');
   const td=days.find(x=>x[0]===today);S.ghToday=td?td[1]:0;S.ghWeek=days.slice(-7).reduce((a,x)=>a+x[1],0);S.ghBest=Math.max(...days.map(x=>x[1]));S.ghDays=days.filter(x=>x[1]>0).length};
 ghFromDays(SNAP);
+const lcApply=m=>{const days=lcDaysFrom(m);S.lcSubs=days.reduce((a,x)=>a+x[1],0);S.lcToday=days[days.length-1][1];S.lcWeek=days.slice(-7).reduce((a,x)=>a+x[1],0);S.lcBest=Math.max(0,...days.map(x=>x[1]));renderHeat(days,'#lheat','#l0','#l1',LHC)};
+lcApply(LSNAP);
 const paint=()=>{$$('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(v==null)return;if(el.dataset.n!=null){el.dataset.n=v;if(el.dataset.done)el.textContent=v}else el.textContent=v});
   const mx=Math.max(S.lcE,S.lcM,S.lcH,1);[['bE',S.lcE],['bM',S.lcM],['bH',S.lcH]].forEach(([id,v])=>$('#'+id).style.width=(v/mx*100)+'%');
   window.__ring&&window.__ring(.9)};
 paint();
 const getJ=u=>Promise.race([fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),9000))]);
 const LCU='https://alfa-leetcode-api.onrender.com/Manish_M_03';
-Promise.allSettled([getJ('https://github-contributions-api.jogruber.de/v4/manishrao0312?y=last'),getJ('https://api.github.com/users/manishrao0312'),getJ(LCU+'/solved'),getJ(LCU+'/calendar')]).then(([a,b,c,d])=>{let live=0;
+const SJ=location.hostname.endsWith('github.io')?getJ('stats.json?h='+Math.floor(Date.now()/36e5)).catch(()=>null):Promise.resolve(null);
+SJ.then(j=>{if(!j||!j.days)return;try{S.ghTotal=+j.ghTotal;ghFromDays(j.days);renderHeat(j.days);if(j.ghRepos)S.ghRepos=+j.ghRepos;if(j.lc)Object.assign(S,j.lc);if(j.lcCal)lcApply(j.lcCal);paint();const sy=$('#sync');if(!sy.classList.contains('on'))sy.lastElementChild.textContent='snapshot · '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){}});
+Promise.allSettled([getJ('https://github-contributions-api.jogruber.de/v4/manishrao0312?y=last'),getJ('https://api.github.com/users/manishrao0312'),getJ(LCU+'/solved'),getJ(LCU+'/calendar'),SJ]).then(([a,b,c,d])=>{let live=0;
   try{if(a.status==='fulfilled'){const days=a.value.contributions.map(x=>[x.date,+x.count]);S.ghTotal=+a.value.total.lastYear||days.reduce((s,x)=>s+x[1],0);ghFromDays(days);renderHeat(days);live++}}catch(e){}
   try{if(b.status==='fulfilled'&&b.value.public_repos!=null){S.ghRepos=+b.value.public_repos;live++}}catch(e){}
   try{if(c.status==='fulfilled'&&c.value.solvedProblem!=null){const v=c.value;S.lcTotal=+v.solvedProblem;S.lcE=+v.easySolved;S.lcM=+v.mediumSolved;S.lcH=+v.hardSolved;live++}}catch(e){}
-  try{if(d.status==='fulfilled'&&d.value.streak!=null){S.lcStreak=+d.value.streak;S.lcDays=+d.value.totalActiveDays;live++}}catch(e){}
+  try{if(d.status==='fulfilled'&&d.value.streak!=null){S.lcStreak=+d.value.streak;S.lcDays=+d.value.totalActiveDays;if(d.value.submissionCalendar)lcApply(lcMap(d.value.submissionCalendar));live++}}catch(e){}
   if(live){paint();const sy=$('#sync');sy.classList.add('on');sy.lastElementChild.textContent='live · synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 });
 const tick=['<b>☕</b> filter coffee: ×2 today','<b>🚇</b> namma metro: purple line','<b>🚦</b> silk board traffic: legendary','<b>⎇</b> branch: main','<b>✓</b> contributions shipping daily','<b>⚔</b> leetcode streak: alive','<b>🌙</b> best ideas: after midnight','<b>📍</b> 12.97° N, 77.59° E'];
@@ -1046,7 +1067,7 @@ if(FINE&&!RM){
  getJ('https://api.github.com/users/manishrao0312/events/public?per_page=30').then(ev=>{const p=ev.find(e=>e.type==='PushEvent');if(!p)return;
    const repo=p.repo.name.split('/')[1];$('#pushRepo').textContent=repo;$('#pushRepo').href='https://github.com/'+p.repo.name;$('#pushAgo').textContent=ago(p.created_at);
    const c=p.payload&&p.payload.commits&&p.payload.commits.length?Promise.resolve(p.payload.commits[p.payload.commits.length-1].message):getJ('https://api.github.com/repos/'+p.repo.name+'/commits/'+p.payload.head).then(x=>x.commit.message);
-   return c.then(m=>{$('#pushMsg').textContent='“'+String(m).split('\n')[0].slice(0,70)+'”'})}).catch(()=>{});}
+   return c.then(m=>{$('#pushMsg').textContent='“'+String(m).split('\n')[0].slice(0,70)+'”'})}).catch(()=>SJ.then(j=>{if(!j||!j.push)return;const p=j.push;$('#pushRepo').textContent=p.repo.split('/')[1];$('#pushRepo').href='https://github.com/'+p.repo;$('#pushAgo').textContent=ago(p.at);$('#pushMsg').textContent='“'+p.msg+'”'}));}
 
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
