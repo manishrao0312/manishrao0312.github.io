@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manishrao0312.github.io/sitemap.xml
