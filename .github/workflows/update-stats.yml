@@ -1,0 +1,42 @@
+name: Update portfolio stats
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # daily, 06:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch GitHub + LeetCode stats
+        run: node .github/scripts/update-stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit stats.json if changed
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- stats.json)" ]; then echo "No changes"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: refresh stats.json"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (the push may still trigger it)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
